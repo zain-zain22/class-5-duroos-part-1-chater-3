@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 5 - Tajweed - Lesson 1 Quiz</title>
+
+<style>
+body {
+    font-family: 'Noto Sans Malayalam', 'Meera', sans-serif;
+    background-color: #f4f7f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+#game-box {
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+}
+.header-info {
+    color: #00796b;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+h2 {
+    color: #2c3e50;
+    margin-top: 5px;
+    border-bottom: 2px solid #009688;
+    padding-bottom: 10px;
+}
+.btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin: 12px 0;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.start-btn {
+    background: #009688;
+    color: white;
+    font-weight: bold;
+}
+.start-btn:hover { background: #00796b; }
+
+.option-btn {
+    background: #f1f8f7;
+    border: 1px solid #cfd8dc;
+    text-align: right;
+    padding-right: 20px;
+}
+.option-btn:hover {
+    background: #e0f2f1;
+    border-color: #009688;
+}
+input {
+    width: 90%;
+    padding: 14px;
+    margin: 20px 0;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 16px;
+    text-align: center;
+}
+#info-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-weight: bold;
+    color: #546e7a;
+}
+#timer { color: #d32f2f; }
+.hidden { display: none; }
+
+.certificate {
+    background: #ffffff;
+    border: 5px double #009688;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 15px;
+    position: relative;
+}
+.certificate h3 { color: #00796b; margin-bottom: 20px; text-decoration: underline; }
+.cert-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 5px;
+    font-size: 18px;
+}
+.instruction-box {
+    background: #fff9c4;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #fbc02d;
+    margin-top: 20px;
+    font-weight: bold;
+    color: #5d4037;
+}
+</style>
+</head>
+
+<body>
+<div id="game-box">
+
+<div id="start-screen">
+    <div class="header-info">ദുറൂസ് - പാർട്ട് 1</div>
+    <h2>ക്ലാസ് 5 | പാഠം മൂന്ന് </h2>
+    <p style="color: #666;"> നബിയുടെ ഭരണം   </p>
+    <input type="text" id="player-name" placeholder="നിങ്ങളുടെ പേര് ടൈപ്പ് ചെയ്യുക">
+    <button class="btn start-btn" onclick="startGame()">ക്വിസ് തുടങ്ങാം</button>
+</div>
+
+<div id="quiz-screen" class="hidden">
+    <div id="info-bar">
+        <span>ചോദ്യം: <span id="q-no"></span>/<span id="total-q"></span></span>
+        <span id="timer">⏱ <span id="seconds">0</span>s</span>
+    </div>
+    <div id="question" style="font-size:19px; font-weight:bold; margin-bottom:25px; text-align: right; line-height: 1.6;"></div>
+    <div id="options"></div>
+</div>
+
+<div id="error-screen" class="hidden">
+    <h2 style="color: #c62828;">ശ്രമം പരാജയപ്പെട്ടു!</h2>
+    <p id="fail-msg" style="font-size: 18px; margin: 20px 0;"></p>
+    <button class="btn start-btn" onclick="location.reload()">വീണ്ടും ശ്രമിക്കുക</button>
+</div>
+
+<div id="win-screen" class="hidden">
+    <h2 style="color: #2e7d32;">🎉 അഭിനന്ദനങ്ങൾ!</h2>
+    
+    <div class="certificate">
+        <h3>വിജയ സർട്ടിഫിക്കറ്റ്</h3>
+        <div class="cert-row"><span>പേര്:</span> <b id="final-name"></b></div>
+        <div class="cert-row"><span>തീയതി:</span> <b id="final-date"></b></div>
+        <div class="cert-row"><span>സമയം:</span> <b id="final-clock"></b></div>
+        <div class="cert-row"><span>എടുത്ത സമയം:</span> <b><span id="final-duration"></span> സെക്കൻഡ്</b></div>
+        <div style="margin-top: 15px; color: #00796b; font-weight: bold;">Class 5 duroos Lesson 3 Passed Successfully</div>
+    </div>
+
+    <div class="instruction-box">
+        📸 ഇതിന്റെ സ്ക്രീൻഷോട്ട് എടുത്ത് ഉസ്താദിന് അയച്ചു കൊടുക്കുക.
+    </div>
+    
+    <button class="btn start-btn" style="margin-top:20px;" onclick="location.reload()">വീണ്ടും കളിക്കുക</button>
+</div>
+
+</div>
+
+<script>
+const quizData = [
+    { q: "ആദം നബി(അ) മുതൽ ആരംഭിച്ച പ്രവാചക പരമ്പര ആരുടെ നിയോഗത്തോടെയാണ് അവസാനിക്കുന്നത്?", a: "മുഹമ്മദ് നബി ﷺ", o: ["ഈസാ നബി(അ)", "ഇബ്രാഹിം നബി(അ)", "മുഹമ്മദ് നബി ﷺ"] },
+    { q: "ഓരോ കാലത്തും പ്രവാചകന്മാർ നിയോഗിക്കപ്പെട്ടതിന്റെ പ്രധാന ലക്ഷ്യം എന്തായിരുന്നു?", a: "നേർവഴി കാണിക്കാനും ഇസ്ലാമിക ജീവിതരീതി പഠിപ്പിക്കാനും", o: ["യുദ്ധം ചെയ്യാനും", "നേർവഴി കാണിക്കാനും ഇസ്ലാമിക ജീവിതരീതി പഠിപ്പിക്കാനും", "സമ്പത്ത് കുന്നുകൂട്ടാനും"] },
+    { q: "അന്ത്യപ്രവാചകൻ ആഗതനായ ആറാം നൂറ്റാണ്ടിനെ ചരിത്രകാരന്മാർ എന്ത് പേര് നൽകിയാണ് പരിചയപ്പെടുത്തിയത്?", a: "ഇരുണ്ട കാലം", o: ["സുവർണ്ണ കാലം", "ഇരുണ്ട കാലം", "പുരോഗതിയുടെ കാലം"] },
+    { q: "മുത്ത് നബി ﷺ തന്റെ കുടുംബത്തിൽ ഇസ്ലാം പ്രചരിപ്പിച്ചപ്പോൾ ആദ്യം വിശ്വസിച്ച പത്നിയും സുഹൃത്തും ആരാണ്?", a: "ഖദീജ ബീവിയും അബൂബക്കർ (റ)വും", o: ["ആയിഷ ബീവിയും ഉമർ (റ)വും", "ഖദീജ ബീവിയും അബൂബക്കർ (റ)വും", "ഫാത്തിമ ബീവിയും ഉസ്മാൻ (റ)വും"] },
+    { q: "നബി ﷺ യോടൊപ്പം താമസിച്ചിരുന്ന പിതൃവ്യ പുത്രനും വളർത്തുമകനും ആരെല്ലാമായിരുന്നു?", a: "അലി (റ)വും സൈദ് ബ്നു ഹാരിസ (റ)വും", o: ["അലി (റ)വും സൈദ് ബ്നു ഹാരിസ (റ)വും", "ഹസ്സൻ (റ)വും ഹുസൈൻ (റ)വും", "അബ്ബാസ് (റ)വും ഹംസ (റ)വും"] },
+    { q: "എത്രാമത്തെ വയസ്സിലാണ് നബി ﷺ മക്കയിൽ നിന്ന് മദീനയിലേക്ക് ഹിജ്റ പോയത്?", a: "53-ാം വയസ്സിൽ", o: ["40-ാം വയസ്സിൽ", "53-ാം വയസ്സിൽ", "63-ാം വയസ്സിൽ"] },
+    { q: "മദീനയിൽ എത്തിയ ശേഷം പ്രബോധനത്തിനും തർബിയത്തിനും കേന്ദ്രമായി വർത്തിച്ചത് എന്തിനെയായിരുന്നു?", a: "മസ്ജിദുന്നബവി", o: ["മസ്ജിദുൽ ഹറാം", "മസ്ജിദുന്നബവി", "ബൈത്തുൽ മുഖദ്ദസ്"] },
+    { q: "മദീനയിലെ എല്ലാ വിഭാഗം ആളുകളുടെയും സുരക്ഷയും ക്ഷേമവും മുൻനിർത്തി ഉണ്ടാക്കിയ നിയമസംഹിതയുടെ പേരെന്ത്?", a: "മദീന കരാർ", o: ["മക്ക കരാർ", "മദീന കരാർ", "ഹുദൈബിയ സന്ധി"] },
+    { q: "ഹിജ്റയുടെ എത്രാമത്തെ വർഷമാണ് വിശുദ്ധ മക്ക ഇസ്ലാമിക രാജ്യത്തിന്റെ ഭാഗമായത്?", a: "എട്ടാം വർഷം", o: ["രണ്ടാം വർഷം", "അഞ്ചാം വർഷം", "എട്ടാം വർഷം"] },
+    { q: "നബി ﷺ സ്ഥാപിച്ച ഇസ്ലാമിക രാജ്യം പ്രധാനമായും ഏതൊക്കെ മൂല്യങ്ങളിലാണ് അധിഷ്ഠിതമായിരുന്നത്?", a: "നീതി, ധർമ്മം, മാനവികത", o: ["അധികാരം, സമ്പത്ത്", "നീതി, ധർമ്മം, മാനവികത", "ഗോത്രമഹിമ, ജാതി"] },
+    { q: "നബി ﷺ മദീനയിൽ സ്ഥാപിച്ച ഭരണകൂടം സമൂഹത്തിൽ ഉണ്ടാക്കിയ വലിയ മാറ്റം എന്തായിരുന്നു?", a: "കലഹിച്ചിരുന്ന ഗോത്രങ്ങളെ സഹോദരന്മാരാക്കി", o: ["കൂടുതൽ നികുതി ചുമത്തി", "കലഹിച്ചിരുന്ന ഗോത്രങ്ങളെ സഹോദരന്മാരാക്കി", "പുതിയ കൊട്ടാരങ്ങൾ പണിതു"] },
+    { q: "അവഗണിക്കപ്പെട്ടവർക്ക് പരിഗണന നൽകുകയും ഏത് വിഭാഗത്തിന് അവകാശങ്ങൾ നൽകി പദവി ഉയർത്തുകയും ചെയ്തു?", a: "സ്ത്രീകൾക്ക്", o: ["അയൽരാജ്യക്കാർക്ക്", "സമ്പന്നർക്ക്", "സ്ത്രീകൾക്ക്"] },
+    { q: "എത്ര വർഷം കൊണ്ടാണ് നബി ﷺ ഒരു മാതൃകാ രാജ്യവും സമൂഹവും വാർത്തെടുത്തത്?", a: "23 വർഷം", o: ["10 വർഷം", "23 വർഷം", "40 വർഷം"] },
+    { q: "ഹിജ്റയുടെ പതിനൊന്നാം വർഷം, 63-ാം വയസ്സിൽ മുത്ത് നബി ﷺ എവിടെ വെച്ചാണ് വഫാത്തായത്?", a: "മദീനയിൽ", o: ["മക്കയിൽ", "മദീനയിൽ", "ത്വാഇഫിൽ"] },
+    { q: "നബി ﷺ ക്ക് ശേഷം തങ്ങളുടെ മാതൃക പിൻപറ്റി ഭരണം നടത്തിയ സ്വഹാബിമാരെ എന്ത് വിളിക്കുന്നു?", a: "അൽ ഖുലഫാഉർ റാഷിദൂൻ", o: ["അൻസാരികൾ", "മുഹാജിറുകൾ", "അൽ ഖുലഫാഉർ റാഷിദൂൻ"] },
+    { q: "ഖുലഫാഉർ റാഷിദുകളിൽ ഉൾപ്പെട്ട നാല് മഹാന്മാർ ആരെല്ലാമാണ്?", a: "അബൂബക്കർ(റ), ഉമർ(റ), ഉസ്മാൻ(റ), അലി(റ)", o: ["അബൂബക്കർ(റ), ഉമർ(റ), ഹംസ(റ), ഖാലിദ്(റ)", "അബൂബക്കർ(റ), ഉമർ(റ), ഉസ്മാൻ(റ), അലി(റ)", "തൽഹ(റ), സുബൈർ(റ), സഅദ്(റ), സഈദ്(റ)"] },
+    { q: "ഈ നാല് ഖലീഫമാരും ഏത് ഗോത്രത്തിൽ പെട്ടവരായിരുന്നു?", a: "ഖുറൈശികൾ", o: ["ഖസ്‌റജ്", "ഔസ്", "ഖുറൈശികൾ"] },
+    { q: "ഖുലഫാഉർ റാഷിദുകളുടെ ഭരണം ഏകദേശം എത്ര കാലം നീണ്ടുനിന്നു?", a: "30 കൊല്ലത്തോളം", o: ["10 കൊല്ലം", "20 കൊല്ലം", "30 കൊല്ലത്തോളം"] },
+    { q: "ഖുലഫാഉർ റാഷിദുകളുടെ ജീവിതത്തിലെ മാതൃകയാക്കാവുന്ന സൽഗുണങ്ങൾ ഏവ?", a: "തഖ്‌വ, നീതി, ലളിത ജീവിതം, ജനസേവനം", o: ["തഖ്‌വ, നീതി, ലളിത ജീവിതം, ജനസേവനം", "ആഡംബരം, അധികാരം", "കച്ചവടം, യാത്ര"] },
+    { q: "ദീനീ കാര്യങ്ങളിൽ ഈ ഖലീഫമാർ എങ്ങനെയുള്ള നിലപാടാണ് സ്വീകരിച്ചത്?", a: "അണുഅളവ് വിട്ടുവീഴ്ച ചെയ്യാത്ത കടുംപിടുത്തം", o: ["വിട്ടുവീഴ്ചയുള്ള നിലപാട്", "അണുഅളവ് വിട്ടുവീഴ്ച ചെയ്യാത്ത കടുംപിടുത്തം", "പുതിയ നിയമങ്ങൾ ഉണ്ടാക്കൽ"] },
+    { q: "നബി ﷺ ആരുടെ ചര്യ മുറുകെ പിടിക്കാനാണ് തന്റെ അനുയായികളോട് കൽപ്പിച്ചത്?", a: "നബിയുടെയും ഖുലഫാഉർ റാഷിദുകളുടെയും", o: ["നബിയുടെയും ഖുലഫാഉർ റാഷിദുകളുടെയും", "രാജാക്കന്മാരുടെ", "കവികളുടെ"] },
+    { q: "സ്വർഗ്ഗം കൊണ്ട് സന്തോഷവാർത്ത അറിയിക്കപ്പെട്ടവരിലെ പ്രമുഖർ ആരാണ്?", a: "നാല് ഖലീഫമാർ", o: ["മക്കയിലെ രാജാക്കന്മാർ", "നാല് ഖലീഫമാർ", "എല്ലാ കച്ചവടക്കാരും"] },
+    { q: "ഇസ്ലാമിന്റെ തലസ്ഥാനമായി (ആസിമത്തുൽ ഇസ്ലാം) വിശേഷിപ്പിക്കപ്പെടുന്ന നഗരം ഏത്?", a: "പരിശുദ്ധ മദീന", o: ["മക്ക", "പരിശുദ്ധ മദീന", "ബഗ്ദാദ്"] },
+    { q: "നബി ﷺ മദീനയിൽ സ്ഥാപിച്ച ഭരണകൂടം ലോകത്തിന് നൽകിയ പുതിയ സംഭാവന എന്തായിരുന്നു?", a: "പുതിയൊരു നാഗരികതയുടെ തുടക്കം", o: ["വലിയ കോട്ടകൾ", "പുതിയൊരു നാഗരികതയുടെ തുടക്കം", "പുതിയ നാണയങ്ങൾ"] },
+    { q: "അന്ധകാരത്തിൽ നിന്ന് വെളിച്ചത്തിന്റെ സുന്ദര ലോകത്തേക്ക് മാനവരാശിയെ നയിച്ചത് ആരാണ്?", a: "മുഹമ്മദ് നബി ﷺ", o: ["ഗ്രീക്ക് ചിന്തകർ", "റോമൻ രാജാക്കന്മാർ", "മുഹമ്മദ് നബി ﷺ"] }
+];
+let currentIndex = 0;
+let secondsElapsed = 0;
+let timerInterval;
+let playerName = "";
+
+function shuffle(array) {
+    return array.sort(() => Math.random() - 0.5);
+}
+
+function startGame() {
+    playerName = document.getElementById("player-name").value.trim();
+    if (!playerName) {
+        alert("ദയവായി പേര് ടൈപ്പ് ചെയ്യുക!");
+        return;
+    }
+    
+    shuffle(quizData);
+    currentIndex = 0;
+    secondsElapsed = 0;
+    
+    // ആകെ ചോദ്യങ്ങളുടെ എണ്ണം ഇവിടെ കാണിക്കുന്നു
+    document.getElementById("total-q").innerText = quizData.length;
+    
+    document.getElementById("start-screen").classList.add("hidden");
+    document.getElementById("quiz-screen").classList.remove("hidden");
+    
+    timerInterval = setInterval(() => {
+        secondsElapsed++;
+        document.getElementById("seconds").innerText = secondsElapsed;
+    }, 1000);
+    
+    showQuestion();
+}
+
+function showQuestion() {
+    let q = quizData[currentIndex];
+    document.getElementById("q-no").innerText = currentIndex + 1;
+    document.getElementById("question").innerText = q.q;
+    
+    let optDiv = document.getElementById("options");
+    optDiv.innerHTML = "";
+    
+    let options = [...q.o];
+    shuffle(options);
+    
+    options.forEach(opt => {
+        let btn = document.createElement("button");
+        btn.className = "btn option-btn";
+        btn.innerText = opt;
+        btn.onclick = () => {
+            if (opt === q.a) {
+                currentIndex++;
+                if (currentIndex < quizData.length) showQuestion();
+                else showWin();
+            } else {
+                gameOver(q.a);
+            }
+        };
+        optDiv.appendChild(btn);
+    });
+}
+
+function gameOver(correct) {
+    clearInterval(timerInterval);
+    document.getElementById("quiz-screen").classList.add("hidden");
+    document.getElementById("error-screen").classList.remove("hidden");
+    document.getElementById("fail-msg").innerHTML = `തെറ്റായ ഉത്തരം! <br><br> ശരിയായ ഉത്തരം: <br> <b style="color:#009688;">${correct}</b>`;
+}
+
+function showWin() {
+    clearInterval(timerInterval);
+    
+    let now = new Date();
+    let dateStr = now.toLocaleDateString('ml-IN');
+    let timeStr = now.toLocaleTimeString('ml-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+    document.getElementById("quiz-screen").classList.add("hidden");
+    document.getElementById("win-screen").classList.remove("hidden");
+    
+    document.getElementById("final-name").innerText = playerName;
+    document.getElementById("final-date").innerText = dateStr;
+    document.getElementById("final-clock").innerText = timeStr;
+    document.getElementById("final-duration").innerText = secondsElapsed;
+}
+</script>
+
+</body>
+</html>
